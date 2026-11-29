@@ -17,6 +17,7 @@ A rotina agendada usa só estes três comandos (menos pedidos de permissão):
       acompanha a publicação no GitHub até o fim.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -27,7 +28,13 @@ ROOT = Path(__file__).resolve().parent.parent
 GH = str(Path.home() / ".local/bin/gh")
 REPO = "Rromagnani/site-raa"
 IMG = ROOT / "static/img/newsletter"
-AUTOR = ["-c", "user.name=Roberto Romagnani", "-c", "user.email=roberto@raa.com.br"]
+# Autoria do commit: vem das variáveis RAA_GIT_NOME e RAA_GIT_EMAIL, se existirem;
+# senão, o git usa o user.name/user.email configurados no repositório.
+AUTOR = []
+if os.environ.get("RAA_GIT_NOME"):
+    AUTOR += ["-c", f"user.name={os.environ['RAA_GIT_NOME']}"]
+if os.environ.get("RAA_GIT_EMAIL"):
+    AUTOR += ["-c", f"user.email={os.environ['RAA_GIT_EMAIL']}"]
 
 
 def sh(*cmd, check=True):
@@ -38,7 +45,7 @@ def sh(*cmd, check=True):
 
 
 def preparar():
-    sh("git", "pull", "-q", "--rebase")
+    sh("git", "pull", "-q", "--rebase", "--autostash")
     print(sh(sys.executable, "build.py"))
     dados = json.loads((ROOT / "public/dados.json").read_text())
     print("\n== NOTÍCIAS DA SEMANA (área | data | fonte | título | link)")
