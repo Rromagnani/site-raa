@@ -279,6 +279,49 @@ def corpo_html(linhas):
     return "\n".join(partes)
 
 
+SITE = "https://www.raa.com.br"
+
+
+def imagem_email(caminho):
+    """Endereço absoluto da foto para o e-mail. O Outlook não mostra WebP: com o Pillow instalado
+    (GitHub Actions), gera uma cópia JPG de 1200 px em img/email/; sem ele, usa a própria WebP."""
+    if caminho.startswith("http"):
+        return caminho
+    origem = OUT / caminho
+    try:
+        from PIL import Image
+        destino = OUT / "img/email" / (Path(caminho).stem + ".jpg")
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        if not destino.exists():
+            with Image.open(origem) as im:
+                im = im.convert("RGB")
+                im.thumbnail((1200, 1200))
+                im.save(destino, "JPEG", quality=82, optimize=True, progressive=True)
+        return f"{SITE}/img/email/{destino.name}"
+    except Exception:  # sem Pillow ou foto ausente
+        return f"{SITE}/{caminho}"
+
+
+def edicoes_email(nls, quantas=6):
+    """newsletter/edicoes.json: as últimas edições com o texto completo, lido pelo sistema
+    (sistema.raa.com.br), que envia cada edição nova por e-mail para a lista de contatos.
+    O texto vai no mesmo Markdown simples dos arquivos, com as fotos em endereço absoluto."""
+    saida = []
+    for n in [n for n in nls if n["md"]][:quantas]:
+        corpo = []
+        for l in n["corpo"]:
+            m = IMG.match(l.strip())
+            corpo.append(f"![{m.group(1)}]({imagem_email(caminho_img(m.group(2)))})" if m else l.rstrip())
+        saida.append({
+            "slug": n["slug"], "titulo": n["titulo"], "resumo": n["resumo"], "area": n["area"],
+            "minutos": n["minutos"], "data": data_br(n["slug"]),
+            "url": f"{SITE}/newsletter/{n['slug']}.html",
+            "capa": imagem_email(n["capa"]),
+            "corpo": "\n".join(corpo).strip(),
+        })
+    return {"gerado": dt.datetime.now(dt.timezone.utc).isoformat(), "edicoes": saida}
+
+
 def data_br(slug):
     a, m, d = slug.split("-")
     meses = "jan fev mar abr mai jun jul ago set out nov dez".split()
@@ -345,6 +388,9 @@ def main():
                   .replace("{{minutos}}", str(n["minutos"]))
                   .replace("{{corpo}}", md_html(n["corpo"]) if n["md"] else corpo_html(n["corpo"])))
         (OUT / "newsletter" / f"{n['slug']}.html").write_text(pagina, encoding="utf-8")
+
+    (OUT / "newsletter" / "edicoes.json").write_text(
+        json.dumps(edicoes_email(nls), ensure_ascii=False, indent=1), encoding="utf-8")
 
     urls = ["https://www.raa.com.br/"] + [f"https://www.raa.com.br/newsletter/{n['slug']}.html" for n in nls]
     urls += ["https://www.raa.com.br/agendar/", "https://www.raa.com.br/diagnostico-fiscal/"]

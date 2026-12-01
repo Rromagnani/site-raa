@@ -23,6 +23,11 @@ Uma edição por semana, em `content/newsletter/AAAA-MM-DD.md`, com fotos. O pas
 (escolha do tema, apuração, tom de voz, imagens e formato) está em [NEWSLETTER.md](NEWSLETTER.md).
 As edições antigas (`.txt`) continuam funcionando.
 
+O build também gera `newsletter/edicoes.json` (as 6 últimas edições, com o texto completo e as fotos em JPG em
+`img/email/`, porque o Outlook não abre WebP). O sistema do escritório (sistema.raa.com.br) lê esse arquivo e
+envia cada edição nova por e-mail para a lista de contatos, sozinho. No GitHub Actions o Pillow é instalado
+para gerar os JPG; sem ele, o e-mail usa as próprias WebP.
+
 ## Agendamento de consultas telepresenciais
 
 Página `static/agendar/` ("Agende sua consulta telepresencial"). Os horários e as reservas ficam num
