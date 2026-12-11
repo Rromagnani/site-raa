@@ -350,6 +350,11 @@ def indices():
     return dados
 
 
+SITE = "https://www.raa.com.br"
+AUTOR = {"@type": "Person", "name": "Roberto Romagnani", "jobTitle": "Advogado", "identifier": "OAB/SP 122.034",
+         "worksFor": {"@type": "LegalService", "name": "Romagnani Advogados Associados", "url": SITE}}
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -379,8 +384,18 @@ def main():
 
     tpl_nl = (ROOT / "templates/newsletter.html").read_text(encoding="utf-8")
     (OUT / "newsletter").mkdir()
-    for n in nls:
-        pagina = (tpl_nl.replace("{{titulo}}", html.escape(n["titulo"]))
+    for i, n in enumerate(nls):
+        url = f"{SITE}/newsletter/{n['slug']}.html"
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": n["titulo"], "description": n["resumo"],
+              "datePublished": n["slug"], "image": f"{SITE}/{n['capa']}", "mainEntityOfPage": url, "inLanguage": "pt-BR",
+              "author": AUTOR, "publisher": {"@type": "LegalService", "name": "Romagnani Advogados Associados", "url": SITE,
+                                             "logo": f"{SITE}/img/brasao.webp"}}
+        outras = "".join(f'<a href="{o["slug"]}.html"><small>{data_br(o["slug"])}</small>{html.escape(o["titulo"])}</a>'
+                         for o in (nls[:i] + nls[i + 1:])[:3])
+        pagina = (tpl_nl.replace("{{url}}", url)
+                  .replace("{{jsonld}}", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+                  .replace("{{outras}}", outras)
+                  .replace("{{titulo}}", html.escape(n["titulo"]))
                   .replace("{{data}}", data_br(n["slug"]))
                   .replace("{{resumo}}", html.escape(n["resumo"]))
                   .replace("{{capa}}", "../" + n["capa"])
@@ -389,16 +404,36 @@ def main():
                   .replace("{{corpo}}", md_html(n["corpo"]) if n["md"] else corpo_html(n["corpo"])))
         (OUT / "newsletter" / f"{n['slug']}.html").write_text(pagina, encoding="utf-8")
 
+    # Arquivo da newsletter: todas as edições com links comuns (o Google não depende do JavaScript da inicial).
+    itens = "".join(f'<a class="ed" href="{n["slug"]}.html"><img src="../{n["capa"]}" alt="" loading="lazy" width="160" height="100">'
+                    f'<span><small>{data_br(n["slug"])}{" · " + html.escape(n["area"]) if n["area"] else ""}</small>'
+                    f'<b>{html.escape(n["titulo"])}</b>{html.escape(n["resumo"])}</span></a>' for n in nls)
+    (OUT / "newsletter" / "index.html").write_text(
+        (ROOT / "templates/arquivo.html").read_text(encoding="utf-8").replace("{{itens}}", itens).replace("{{total}}", str(len(nls))),
+        encoding="utf-8")
+
     (OUT / "newsletter" / "edicoes.json").write_text(
         json.dumps(edicoes_email(nls), ensure_ascii=False, indent=1), encoding="utf-8")
 
-    urls = ["https://www.raa.com.br/"] + [f"https://www.raa.com.br/newsletter/{n['slug']}.html" for n in nls]
+    urls = ["https://www.raa.com.br/", "https://www.raa.com.br/newsletter/"] + [f"https://www.raa.com.br/newsletter/{n['slug']}.html" for n in nls]
     urls += ["https://www.raa.com.br/agendar/", "https://www.raa.com.br/diagnostico-fiscal/"]
     urls += ["https://www.raa.com.br/utilitarios/"] + [
         f"https://www.raa.com.br/utilitarios/{f.name}" for f in sorted((ROOT / "static/utilitarios").glob("*.html")) if f.name != "index.html"]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+
+    # Endereço oficial (canonical) em todas as páginas que ainda não o declaram.
+    for f in OUT.rglob("*.html"):
+        rel = f.relative_to(OUT).as_posix()
+        if rel in ("404.html",) or rel.startswith("utilitarios/_t-"):
+            continue
+        t = f.read_text(encoding="utf-8")
+        if 'rel="canonical"' in t:
+            continue
+        url = f"{SITE}/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+        t = t.replace("</head>", f'<link rel="canonical" href="{url}">\n</head>', 1)
+        f.write_text(t, encoding="utf-8")
 
 
 if __name__ == "__main__":

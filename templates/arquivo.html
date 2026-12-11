@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter: todas as edições — Romagnani Advogados</title>
+<meta name="description" content="Todas as edições da newsletter semanal da Romagnani Advogados: decisões dos tribunais explicadas sem juridiquês, para pessoas e empresas.">
+<meta property="og:title" content="Newsletter — Romagnani Advogados">
+<meta property="og:description" content="Decisões dos tribunais explicadas sem juridiquês, toda semana.">
+<meta property="og:url" content="https://www.raa.com.br/newsletter/">
+<link rel="canonical" href="https://www.raa.com.br/newsletter/">
+<meta name="theme-color" content="#0E1B2C">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1B2C;--paper:#F7F4EE;--paper-2:#EEE8DD;--text:#1B2433;--muted:#5E6878;--line:#DDD5C7;--brass-2:#C9A46A;--brass-ink:#7A5E33;--on-ink:#EDE7DC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{background:var(--ink);color:var(--on-ink);padding:0 16px}
+.bar{max-width:900px;margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between}
+.bar a{color:var(--on-ink);text-decoration:none;font-size:.9rem}
+.bar .home{display:flex;align-items:center;gap:10px}
+.bar img{height:40px}
+.bar b{font-family:"Cinzel",serif;font-weight:600;font-size:1.05rem;letter-spacing:.08em}
+.hero{max-width:900px;margin:0 auto;padding:40px 0 56px}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-2);font-weight:600}
+h1{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:12px 0}
+.hero p{color:rgba(237,231,220,.8);max-width:60ch}
+main{max-width:900px;margin:0 auto;padding:40px 16px 80px}
+.ed{display:flex;gap:20px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.ed img{flex:none;width:160px;height:100px;object-fit:cover;border-radius:10px;background:var(--paper-2)}
+.ed small{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-ink);margin-bottom:4px}
+.ed b{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:1.25rem;line-height:1.25;color:var(--ink);margin-bottom:6px}
+.ed span{font-size:.95rem;color:var(--muted)}
+.ed:hover b{text-decoration:underline}
+.autor{margin-top:48px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:.95rem;color:var(--muted)}
+.autor b{color:var(--ink)}
+footer{text-align:center;font-size:.85rem;color:var(--muted);padding:0 16px 40px}
+footer a{color:var(--brass-ink)}
+@media (max-width:600px){.ed{flex-direction:column;gap:12px}.ed img{width:100%;height:auto;aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar"><a class="home" href="../"><img src="../img/brasao.webp" alt=""><b>Romagnani</b></a><a href="../#contato">Contato</a></div>
+  <div class="hero">
+    <div class="eyebrow">Newsletter · {{total}} edições</div>
+    <h1>O tema da semana</h1>
+    <p>Toda semana escolhemos um assunto importante dos tribunais e explicamos, sem juridiquês, o que muda na sua vida e na sua empresa.</p>
+  </div>
+</div>
+<main>
+  {{itens}}
+  <p class="autor">Escrita por <b>Roberto Romagnani</b>, advogado (OAB/SP 122.034) e sócio da Romagnani Advogados Associados. Conteúdo informativo, que não substitui a consulta a um advogado para o seu caso concreto.</p>
+</main>
+<footer><a href="../">Página inicial</a> · <a href="../utilitarios/">Utilitários</a> · <a href="../agendar/">Agendar uma conversa</a></footer>
+</body>
+</html>
