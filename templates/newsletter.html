@@ -102,5 +102,6 @@ addEventListener("scroll",()=>{const h=document.documentElement;document.getElem
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll("figure").forEach(f=>io.observe(f));
 </script>
+<script src="../natal.js" defer></script>
 </body>
 </html>
