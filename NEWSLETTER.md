@@ -4,11 +4,21 @@ Uma edição por semana, publicada aos domingos às 20h (horário de Brasília).
 
 ## 1. Escolher o tema
 
+- **Público-alvo: sempre a empresa** (decisão do Roberto, 10/12/2026). A newsletter fala com
+  sócios, administradores e gestores — nunca com a pessoa física. O tema é sempre de
+  **direito empresarial em sentido amplo**: societário (sócios, contrato social, holding,
+  recuperação e falência), trabalhista pelo lado do empregador, tributário da empresa,
+  contratos empresariais, cobrança e recuperação de crédito, consumidor pelo lado do
+  fornecedor, LGPD, compliance, licitações, responsabilidade de sócios e administradores.
+- **Fora de pauta:** família, sucessões e heranças de pessoa física, regime de bens,
+  consumidor pessoa física, INSS e IR de pessoa física — salvo quando o ângulo for o da
+  empresa (ex.: sucessão na empresa familiar, planejamento patrimonial dos sócios).
 - Partir das notícias da semana (`public/dados.json`, gerado pelo `build.py`) e das
-  decisões do STF, STJ e TST dos últimos 7 dias.
-- Preferir o assunto que **mais afeta a vida das pessoas ou o dia a dia das empresas**
-  nas áreas do escritório: Trabalhista, Tributário, Civil e Empresarial, Imobiliário,
-  Família e Sucessões e Consumidor.
+  decisões do STF, STJ, TST e CARF, além de leis, reformas e normas da Receita e do
+  Ministério do Trabalho dos últimos 7 dias.
+- Preferir o assunto que **mais afeta o caixa, o risco ou a rotina das empresas**,
+  variando as áreas de uma edição para outra. Mesmo quando o tema também interessa ao
+  trabalhador ou ao consumidor, o texto é escrito do ponto de vista da empresa.
 - Evitar: matéria criminal, política partidária, casos envolvendo pessoas famosas, e
   temas já tratados nas últimas 8 edições.
 - Priorizar decisões **já tomadas** (julgamento concluído, tese fixada, lei publicada),
@@ -25,14 +35,14 @@ Uma edição por semana, publicada aos domingos às 20h (horário de Brasília).
 
 ## 3. Escrever: linguagem humanizada, sem juridiquês
 
-- Abrir com uma situação da vida real, não com o número da lei.
+- Abrir com uma situação real da empresa (o sócio, o gestor, o RH, o financeiro), não com o número da lei.
 - Frases curtas. Termo técnico só se for indispensável, e explicado na hora.
 - Estrutura sugerida (subtítulos em forma de pergunta ou frase simples):
   1. Abertura humana (2 parágrafos)
   2. O que foi decidido, em poucas palavras (lista de 3 a 5 itens)
   3. Por que isso importa
   4. Perguntas práticas (“E quem já…?”, “Quando começa a valer?”)
-  5. O que muda para as empresas / para as famílias
+  5. O que a empresa deve fazer agora (cuidados, prazos, riscos)
   6. Em resumo (um destaque `>`)
   7. Fontes (links)
 - Entre 700 e 1.100 palavras (4 a 6 minutos de leitura).
@@ -54,7 +64,7 @@ Uma edição por semana, publicada aos domingos às 20h (horário de Brasília).
 ```
 # Título curto e humano
 Resumo: uma ou duas frases que aparecem no card e no topo da edição.
-Área: Trabalhista · Família
+Área: Trabalhista
 
 ![descrição da foto](AAAA-MM-DD-1.webp)
 
