@@ -416,7 +416,7 @@ def main():
         json.dumps(edicoes_email(nls), ensure_ascii=False, indent=1), encoding="utf-8")
 
     urls = ["https://www.raa.com.br/", "https://www.raa.com.br/newsletter/"] + [f"https://www.raa.com.br/newsletter/{n['slug']}.html" for n in nls]
-    urls += ["https://www.raa.com.br/agendar/", "https://www.raa.com.br/diagnostico-fiscal/"]
+    urls += ["https://www.raa.com.br/agendar/", "https://www.raa.com.br/orcamento/", "https://www.raa.com.br/diagnostico-fiscal/"]
     urls += ["https://www.raa.com.br/utilitarios/"] + [
         f"https://www.raa.com.br/utilitarios/{f.name}" for f in sorted((ROOT / "static/utilitarios").glob("*.html")) if f.name != "index.html"]
     (OUT / "sitemap.xml").write_text(

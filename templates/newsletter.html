@@ -94,6 +94,7 @@ blockquote::before{content:"“";position:absolute;top:-18px;left:22px;font-size
     <a class="wa" href="https://wa.me/5511996491980" target="_blank" rel="noopener">WhatsApp</a>
     <a href="../#contato">Outros contatos</a>
   </div>
+  <div data-inscricao></div>
   <nav class="outras"><h2>Outras edições</h2>{{outras}}<a class="todas" href="./">Ver todas as edições →</a></nav>
   <p class="fine">Conteúdo informativo, que não substitui a consulta a um advogado para o seu caso concreto.</p>
 </article>
@@ -103,5 +104,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll("figure").forEach(f=>io.observe(f));
 </script>
 <script src="../natal.js" defer></script>
+<script src="../inscricao.js" defer></script>
 </body>
 </html>

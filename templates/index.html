@@ -272,7 +272,10 @@ header.solid{background:rgba(14,27,44,.96);backdrop-filter:blur(10px);box-shadow
 .clist a:hover{color:var(--brass-ink)}
 .map{border-radius:var(--radius);overflow:hidden;min-height:380px;border:1px solid var(--line)}
 .map iframe{width:100%;height:100%;border:0;filter:grayscale(.4) contrast(1.05)}
-.contact .agendar{margin:0 0 22px}
+.contact .agendar{margin:0 10px 22px 0}
+.btn-ghost-dark{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn-ghost-dark:hover{background:var(--ink);color:var(--on-ink)}
+.contact .orcamento{margin:0 0 22px}
 .social{display:flex;gap:10px}
 .social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .2s}
 .social a:hover{background:var(--ink);color:var(--brass-2);border-color:var(--ink)}
@@ -344,6 +347,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline}
       <a href="#newsletter">Newsletter</a>
       <a href="utilitarios/">Utilitários</a>
       <a href="agendar/">Agendar consulta</a>
+      <a href="orcamento/">Orçamento</a>
       <a href="#contato">Contato</a>
       <a class="btn btn-brass" href="https://sistema.raa.com.br/" target="_blank" rel="noopener">Área do Cliente</a>
     </nav>
@@ -464,6 +468,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline}
     </div>
     <a class="nlhero rv" id="nlhero"></a>
     <div class="nlgrid" id="nlgrid"></div>
+    <div data-inscricao></div>
     <div class="pod rv">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="#1DB954"><circle cx="12" cy="12" r="12"/><path d="M6.5 9.5c3.7-1.1 7.7-.8 11 1M7 12.5c3-.8 6.3-.5 9 .9M7.6 15.3c2.4-.6 4.8-.4 7 .7" stroke="#0E1B2C" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
       <p><b>Ouça nosso podcast</b>Conteúdo jurídico para ouvir no caminho.</p>
@@ -484,6 +489,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline}
         <div><small>Endereço</small><span>Av. Paulista, 1079 — 7º e 8º andar<br>Bela Vista · São Paulo/SP · 01311-200</span></div>
       </div>
       <a class="btn btn-brass agendar" href="agendar/">Agende sua consulta telepresencial</a>
+      <a class="btn btn-ghost-dark orcamento" href="orcamento/">Solicite um orçamento</a>
       <div class="social">
         <a href="https://www.instagram.com/raa_advogados/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
         <a href="https://wa.me/5511996491980" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.06.9.9-2.98-.2-.31a8.2 8.2 0 1 1 6.84 3.71Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
@@ -650,5 +656,6 @@ document.querySelectorAll(".rv").forEach(el => io.observe(el));
 })();
 </script>
 <script src="natal.js" defer></script>
+<script src="inscricao.js" defer></script>
 </body>
 </html>

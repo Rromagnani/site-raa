@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicite um orçamento — Romagnani Advogados</title>
+<meta name="description" content="Descreva o seu caso e receba uma proposta de honorários da Romagnani Advogados Associados em até 24 horas.">
+<meta property="og:title" content="Solicite um orçamento — Romagnani Advogados">
+<meta property="og:description" content="Descreva o seu caso e receba a proposta em até 24 horas.">
+<meta property="og:url" content="https://www.raa.com.br/orcamento/">
+<link rel="canonical" href="https://www.raa.com.br/orcamento/">
+<meta name="theme-color" content="#0E1B2C">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../utilitarios/estilo.css">
+<style>
+.grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.passo{font-family:"Cinzel",serif;color:var(--brass-ink);font-size:.8rem;letter-spacing:.12em;display:block;margin-bottom:4px}
+.prazo{display:flex;gap:14px;align-items:center;margin:0 0 20px;padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.prazo svg{flex:none;color:var(--brass)}
+.prazo b{color:var(--ink)}
+textarea#descricao{min-height:190px}
+.enviar{width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:var(--ink);color:var(--on-ink);font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.enviar:disabled{opacity:.55;cursor:default}
+.erro{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#FBE9E7;color:#8a2a18;font-size:.92rem}
+.armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lado h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.1rem;color:var(--ink);margin:0 0 4px}
+.lado p{font-size:.92rem;color:var(--muted);margin:0 0 16px}
+.lado ol{margin:0 0 6px 18px;padding:0;font-size:.92rem;color:var(--text)}
+.lado li{margin-bottom:10px}
+.ok{max-width:640px;margin:0 auto;text-align:center}
+.ok .selo{width:64px;height:64px;border-radius:50%;background:#E3F1E9;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.ok h2{font-family:"Fraunces",Georgia,serif;font-size:1.5rem;color:var(--ink);margin:6px 0 12px}
+.seg label{position:relative;display:flex}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;line-height:1.25}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar"><div><a class="home" href="../"><img src="../img/brasao.webp" alt=""><b>Romagnani</b></a><a class="voltar" href="../">← Voltar ao site</a></div></div>
+<header class="hero"><div>
+  <span class="eyebrow">Proposta de honorários</span>
+  <h1>Solicite um orçamento</h1>
+  <p>Conte o que está acontecendo, com as suas palavras. Um advogado do escritório analisa o caso e envia a proposta de honorários para o seu e-mail.</p>
+</div></header>
+<main>
+  <form id="f" class="grid" novalidate>
+    <section class="card" aria-labelledby="t1">
+      <div class="prazo" role="note">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span><b>A proposta será enviada em, no máximo, 24 horas</b> após o envio deste formulário.</span>
+      </div>
+      <h2 id="t1">Seus dados</h2>
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" autocomplete="name" required maxlength="120">
+      <div class="row">
+        <div><label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+        <div><label for="telefone">Telefone / WhatsApp <small>(opcional)</small></label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="(11) 90000-0000"></div>
+      </div>
+      <label for="empresa">Empresa <small>(opcional)</small></label>
+      <input id="empresa" name="empresa" autocomplete="organization" maxlength="160">
+      <label>Área <small>(se souber)</small></label>
+      <div class="seg" role="radiogroup" aria-label="Área do problema">
+        <label><input type="radio" name="area" value="Tributário"><span>Tributário</span></label>
+        <label><input type="radio" name="area" value="Trabalhista"><span>Trabalhista</span></label>
+        <label><input type="radio" name="area" value="Cível e Empresarial"><span>Cível e Empresarial</span></label>
+        <label><input type="radio" name="area" value="Outra / não sei"><span>Outra / não sei</span></label>
+      </div>
+      <label for="descricao">Descreva o problema</label>
+      <textarea id="descricao" name="descricao" required maxlength="5000" placeholder="Ex.: nossa empresa recebeu uma execução fiscal de R$ 180 mil referente a ICMS de 2019 e queremos saber se dá para contestar. Já houve penhora na conta."></textarea>
+      <p class="hint">Quanto mais detalhes (o que aconteceu, datas, valores, se já existe processo), mais precisa será a proposta.</p>
+      <div class="armadilha" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="consent" required> <span>Concordo que o escritório use estes dados somente para analisar o caso e enviar a proposta, conforme a LGPD.</span></label>
+      <button class="enviar" id="enviar" type="submit">Enviar pedido de orçamento</button>
+      <div class="erro" id="erro" role="alert"></div>
+    </section>
+
+    <aside class="card lado">
+      <span class="passo">Como funciona</span>
+      <ol>
+        <li><b>Você descreve o caso</b> neste formulário, sem compromisso.</li>
+        <li><b>Analisamos</b> a situação e o trabalho necessário.</li>
+        <li><b>Em até 24 horas</b> você recebe a proposta de honorários por e-mail.</li>
+      </ol>
+      <h3 style="margin-top:22px">Sigilo</h3>
+      <p>As informações são tratadas com o sigilo profissional da advocacia e usadas apenas para a proposta.</p>
+      <h3>Prefere conversar?</h3>
+      <p>Fale pelo <a href="https://wa.me/5511996491980" target="_blank" rel="noopener">WhatsApp (11) 99649-1980</a> ou <a href="../agendar/">agende uma consulta por videochamada</a>.</p>
+    </aside>
+  </form>
+  <p class="fine">© <span data-ano></span> Romagnani Advogados Associados · Av. Paulista, 1079 · São Paulo/SP. Seus dados são usados apenas para a análise do caso e a proposta, e não são compartilhados com terceiros.</p>
+</main>
+<script>
+// Pedidos vão para o sistema do escritório (sistema.raa.com.br/api/site/orcamento), que avisa por e-mail.
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:3000" : "https://sistema.raa.com.br";
+const $ = id => document.getElementById(id);
+const aberto = Date.now();
+let enviando = false;
+function erro(msg) { $("erro").textContent = msg || ""; $("erro").style.display = msg ? "block" : "none"; }
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault(); erro();
+  if (enviando) return;
+  const f = e.target, area = f.querySelector("input[name=area]:checked");
+  const falta = [
+    [$("nome").value.trim().length < 3, "Informe seu nome completo.", $("nome")],
+    [!$("email").checkValidity() || !$("email").value.trim(), "Informe um e-mail válido.", $("email")],
+    [$("descricao").value.trim().length < 20, "Descreva o problema com um pouco mais de detalhe.", $("descricao")],
+    [!$("consent").checked, "É preciso concordar com o uso dos dados para a proposta.", $("consent")],
+  ].find(x => x[0]);
+  if (falta) { erro(falta[1]); falta[2].focus(); return; }
+
+  enviando = true; $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
+  try {
+    const r = await (await fetch(API + "/api/site/orcamento", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nome: $("nome").value, email: $("email").value, telefone: $("telefone").value, empresa: $("empresa").value,
+        area: area ? area.value : "", descricao: $("descricao").value, site: $("site").value, t: aberto,
+      }),
+    })).json();
+    if (!r.ok) { erro(r.erro || "Não foi possível enviar agora. Tente de novo."); return; }
+    enviado();
+  } catch (err) {
+    erro("Não foi possível enviar agora. Verifique sua conexão e tente de novo, ou fale conosco pelo WhatsApp (11) 99649-1980.");
+  } finally {
+    enviando = false;
+    const b = $("enviar"); if (b) { b.disabled = false; b.textContent = "Enviar pedido de orçamento"; }
+  }
+});
+
+function enviado() {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  $("f").outerHTML = `<section class="card ok" tabindex="-1" id="ok">
+    <div class="selo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <span class="passo">Pedido recebido</span>
+    <h2>Obrigado! A proposta chega em até 24 horas.</h2>
+    <p>Enviamos uma confirmação para <b>${esc($("email").value)}</b>. A proposta de honorários será enviada a este mesmo e-mail em, no máximo, 24 horas. Se não encontrar, confira a caixa de spam.</p>
+    <p class="hint" style="margin-top:14px">Para urgências, fale conosco pelo <a href="https://wa.me/5511996491980" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </section>`;
+  $("ok").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-ano]").forEach(el => (el.textContent = new Date().getFullYear()));
+</script>
+</body>
+</html>
