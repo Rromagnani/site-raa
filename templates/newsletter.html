@@ -27,6 +27,9 @@ a{color:var(--brass-ink)}
 .bar b{font-family:"Cinzel",serif;font-weight:600;font-size:1.05rem;letter-spacing:.08em}
 .bar .home{display:flex;align-items:center;gap:10px}
 .bar img{height:40px}
+.bar span{white-space:nowrap}
+.bar i{font-style:normal}
+@media (max-width:480px){.bar i{display:none}}
 .prog{position:fixed;top:0;left:0;height:3px;background:var(--brass-2);width:0;z-index:9}
 .cover{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
 .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-out forwards}
@@ -72,7 +75,7 @@ blockquote::before{content:"“";position:absolute;top:-18px;left:22px;font-size
 </head>
 <body>
 <div class="prog" id="prog"></div>
-<div class="bar"><div><a class="home" href="../"><img src="../img/brasao.webp" alt=""><b>Romagnani</b></a><a href="./">← Todas as edições</a></div></div>
+<div class="bar"><div><a class="home" href="../"><img src="../img/brasao.webp" alt=""><b>Romagnani</b></a><span><a href="../busca/">Buscar</a> &nbsp;·&nbsp; <a href="./">← <i>Todas as </i>edições</a></span></div></div>
 <header class="cover">
   <img src="{{capa}}" alt="">
   <div class="in">

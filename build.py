@@ -366,6 +366,44 @@ def indices():
     return dados
 
 
+def texto_puro(h):
+    """HTML → texto corrido, sem estilos, scripts, cabeçalho e rodapé."""
+    h = re.sub(r"(?s)<(script|style|head|footer|svg)\b.*?</\1>|<!--.*?-->", " ", h)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def indice_busca(news, vids, nls):
+    """busca.json: tudo o que a página /busca/ pesquisa (newsletters com o texto completo, notícias no ar,
+    vídeos, calculadoras, páginas e áreas de atuação). Página nova em static/ entra sozinha."""
+    nome_area = {s: n for s, n, _ in AREAS}
+    itens = [{"tipo": "newsletter", "url": f"newsletter/{n['slug']}.html", "titulo": n["titulo"], "resumo": n["resumo"],
+              "extra": n["area"], "data": n["slug"],
+              "texto": texto_puro(md_html(n["corpo"]) if n["md"] else corpo_html(n["corpo"]))} for n in nls]
+    itens += [{"tipo": "noticia", "url": n["link"], "titulo": n["titulo"], "extra": f"{nome_area[n['area']]} · {n['fonte']}",
+               "data": n["data"]} for n in news]
+    itens += [{"tipo": "video", "url": f"https://www.youtube.com/watch?v={v['id']}", "titulo": v["titulo"], "extra": v["canal"],
+               "data": v["data"]} for v in vids]
+    for f in sorted((ROOT / "static").rglob("*.html")):
+        rel = f.relative_to(ROOT / "static").as_posix()
+        if rel.startswith(("busca/", "site-raa/", "utilitarios/_t-")) or rel == "404.html":
+            continue
+        t = f.read_text(encoding="utf-8")
+        desc = re.search(r'name="description" content="([^"]*)', t)
+        itens.append({"tipo": "calculadora" if rel.startswith("utilitarios/") else "pagina",
+                      "url": rel[:-len("index.html")] if rel.endswith("index.html") else rel,
+                      "titulo": html.unescape(re.search(r"<title>([^<]*)", t).group(1)).split(" — ")[0],
+                      "resumo": html.unescape(desc.group(1)) if desc else "", "texto": texto_puro(re.sub(r'(?s)<div class="bar">.*?</div>', " ", t))})
+    # Áreas de atuação e contatos: a mesma lista do llms.txt.
+    guia = (ROOT / "static/llms.txt").read_text(encoding="utf-8")
+    areas = guia.split("## Áreas de atuação")[1].split("\n## ")[0]
+    itens += [{"tipo": "pagina", "url": "#areas", "titulo": t, "resumo": d, "extra": "Áreas de atuação"}
+              for t, d in re.findall(r"(?m)^- ([^:]+): (.+)$", areas)]
+    itens.append({"tipo": "pagina", "url": "#contato", "titulo": "Contato: telefone, WhatsApp, e-mail e endereço",
+                  "resumo": re.search(r"(?m)^Contato: (.+)$", guia).group(1),
+                  "texto": re.search(r"(?m)^> (.+)$", guia).group(1)})
+    return itens
+
+
 SITE = "https://www.raa.com.br"
 AUTOR = {"@type": "Person", "name": "Roberto Romagnani", "jobTitle": "Advogado", "identifier": "OAB/SP 122.034",
          "worksFor": {"@type": "LegalService", "name": "Romagnani Advogados Associados", "url": SITE}}
@@ -397,6 +435,8 @@ def main():
     js = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
     (OUT / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    (OUT / "busca.json").write_text(json.dumps(indice_busca(news, vids, nls), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     tpl = (ROOT / "templates/index.html").read_text(encoding="utf-8")
     (OUT / "index.html").write_text(tpl.replace("/*__DADOS__*/null", js), encoding="utf-8")
 
@@ -423,9 +463,13 @@ def main():
         (OUT / "newsletter" / f"{n['slug']}.html").write_text(pagina, encoding="utf-8")
 
     # Arquivo da newsletter: todas as edições com links comuns (o Google não depende do JavaScript da inicial).
-    itens = "".join(f'<a class="ed" href="{n["slug"]}.html"><img src="../{n["capa"]}" alt="" loading="lazy" width="160" height="100">'
+    por_ano = {}
+    for n in nls:
+        por_ano.setdefault(n["slug"][:4], []).append(n)
+    ed = lambda n: (f'<a class="ed" href="{n["slug"]}.html"><img src="../{n["capa"]}" alt="" loading="lazy" width="160" height="100">'
                     f'<span><small>{data_br(n["slug"])}{" · " + html.escape(n["area"]) if n["area"] else ""}</small>'
-                    f'<b>{html.escape(n["titulo"])}</b>{html.escape(n["resumo"])}</span></a>' for n in nls)
+                    f'<b>{html.escape(n["titulo"])}</b>{html.escape(n["resumo"])}</span></a>')
+    itens = "".join(f'<h2 class="ano">{ano}</h2>' + "".join(map(ed, lista)) for ano, lista in por_ano.items())
     (OUT / "newsletter" / "index.html").write_text(
         (ROOT / "templates/arquivo.html").read_text(encoding="utf-8").replace("{{itens}}", itens).replace("{{total}}", str(len(nls))),
         encoding="utf-8")

@@ -71,6 +71,10 @@ header .wrap.nav{max-width:1360px}
 .btn-ghost{border:1px solid rgba(237,231,220,.35);color:var(--on-ink)}
 .btn-ghost:hover{border-color:var(--brass-2);color:var(--brass-2)}
 .burger{display:none;width:40px;height:40px;color:var(--on-ink)}
+.nav .menu{margin-left:auto}
+.lupa{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-left:auto;color:var(--on-ink);opacity:.85;transition:opacity .2s}
+.menu+.lupa{margin-left:-8px}
+.lupa:hover{opacity:1;color:var(--brass-2)}
 
 /* ——— ticker ——— */
 .ticker{background:var(--brass-2);color:var(--ink);font-size:.84rem;height:36px;display:flex;align-items:center;overflow:hidden;position:relative}
@@ -178,7 +182,14 @@ header .wrap.nav{max-width:1360px}
 .play::after{content:"";position:absolute;inset:-8px;border:1px solid var(--brass-2);border-radius:50%;animation:ring 2s infinite}
 @keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 .ptitle{position:absolute;z-index:2;left:24px;right:24px;bottom:20px;font-family:var(--serif);font-size:1.5rem;text-align:left}
-.vlist{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto;padding-right:6px}
+.vlist{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto;padding-right:10px}
+/* Barra dourada sempre à vista quando há mais vídeos (no Mac, a barra padrão só aparece durante a rolagem).
+   Não usar scrollbar-color aqui no Chrome/Safari: ela anula o estilo e a barra volta a se esconder. */
+.vlist::-webkit-scrollbar{width:8px}
+.vlist::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:8px}
+.vlist::-webkit-scrollbar-thumb{background:var(--brass-2);border-radius:8px}
+.vlist::-webkit-scrollbar-thumb:hover{background:#D8B67F}
+@supports not selector(::-webkit-scrollbar){.vlist{scrollbar-color:var(--brass-2) rgba(255,255,255,.08);scrollbar-width:thin}}
 .vi{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:8px;border-radius:10px;text-align:left;transition:background .2s;align-items:center}
 .vi:hover,.vi.on{background:rgba(255,255,255,.06)}
 .vi img{border-radius:8px;aspect-ratio:16/9;object-fit:cover}
@@ -311,11 +322,16 @@ footer p.fine{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255
 header.recolhido .menu{position:fixed;inset:108px 0 auto 0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:24px 24px 32px;gap:18px;transform:translateY(-130%);transition:transform .35s;font-size:1.05rem;box-shadow:0 20px 40px rgba(0,0,0,.3);z-index:-1}
 header.recolhido .menu.open{transform:none}
 header.medindo .menu{transition:none!important}
-header.recolhido .burger{display:grid;place-items:center}
+header.recolhido .burger{display:grid;place-items:center;flex:none}
+header.recolhido .nav{gap:8px}
+header.recolhido .menu+.lupa{margin-left:auto}
+@media (max-width:350px){.lupa{display:none}}
 @media (max-width:1080px){
   .menu{position:fixed;inset:108px 0 auto 0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:24px 24px 32px;gap:18px;transform:translateY(-130%);transition:transform .35s;font-size:1.05rem;box-shadow:0 20px 40px rgba(0,0,0,.3);z-index:-1}
   .menu.open{transform:none}
-  .burger{display:grid;place-items:center}
+  .burger{display:grid;place-items:center;flex:none}
+  .nav{gap:8px}
+  .menu+.lupa{margin-left:auto}
 }
 @media (max-width:760px){
   .ac p{max-height:none;opacity:1}
@@ -365,6 +381,9 @@ footer .fnav a:hover{opacity:1;text-decoration:underline}
       <a href="#contato">Contato</a>
       <a class="btn btn-brass" href="https://sistema.raa.com.br/" target="_blank" rel="noopener">Área do Cliente</a>
     </nav>
+    <a class="lupa" href="busca/" aria-label="Buscar no site" title="Buscar no site">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    </a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -524,7 +543,7 @@ footer .fnav a:hover{opacity:1;text-decoration:underline}
       <a href="#" class="brand flogo" aria-label="Romagnani Advogados Associados"><img src="img/logo-claro.webp" alt="Romagnani Advogados Associados" loading="lazy"></a>
       <span>© <span id="ano"></span> Romagnani Advogados Associados · Av. Paulista, 1079 · São Paulo/SP</span>
     </div>
-    <nav class="fnav" aria-label="Páginas do site"><a href="newsletter/">Newsletter: todas as edições</a><a href="utilitarios/">Utilitários e calculadoras</a><a href="diagnostico-fiscal/">Diagnóstico fiscal</a><a href="agendar/">Agendar uma conversa</a></nav>
+    <nav class="fnav" aria-label="Páginas do site"><a href="busca/">Buscar no site</a><a href="newsletter/">Newsletter: todas as edições</a><a href="utilitarios/">Utilitários e calculadoras</a><a href="diagnostico-fiscal/">Diagnóstico fiscal</a><a href="agendar/">Agendar uma conversa</a></nav>
     <p class="fine">Conteúdo de caráter exclusivamente informativo, que não constitui consultoria jurídica. As notícias são de responsabilidade de suas respectivas fontes, identificadas em cada item.</p>
   </div>
 </footer>
@@ -557,7 +576,7 @@ hdr.classList.toggle("solid", scrollY > 40);
   const medir = () => {
     const estava = h.classList.contains("recolhido");
     h.classList.add("medindo"); h.classList.remove("recolhido");
-    if (getComputedStyle(m).position !== "fixed") precisa = b.getBoundingClientRect().width + 24 + 20 + m.getBoundingClientRect().width;
+    if (getComputedStyle(m).position !== "fixed") precisa = b.getBoundingClientRect().width + 24 + 20 + m.getBoundingClientRect().width + 56; // 56 = lupa
     if (estava) h.classList.add("recolhido");
     void m.offsetWidth; h.classList.remove("medindo");
   };
