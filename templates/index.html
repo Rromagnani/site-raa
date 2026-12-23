@@ -643,7 +643,7 @@ const AREAS = [
 ];
 $("#agrid").innerHTML = AREAS.map(([s,t,d,x],i) => `<article class="ac" tabindex="0"><div class="bgs">${
   Array.from({length:FOTOS[s]}, (_,j) => `<img src="img/fotos/${s}-${j+1}.webp" alt="" loading="lazy"${j === DIA % FOTOS[s] ? ' class="on"' : ""}>`).join("")
-}</div><span class="n">0${i+1}</span><h3>${t}</h3><p>${d}</p>${x ? `<a href="${x[0]}">${x[1]}</a>` : ""}<a href="#noticias" data-a="${s}">Notícias desta área →</a></article>`).join("");
+}</div><span class="n">0${i+1}</span><h3>${t}</h3><p>${d}</p>${x ? `<a href="${x[0]}">${x[1]}</a>` : ""}${areaNome[s] ? `<a href="#noticias" data-a="${s}">Notícias desta área →</a>` : ""}</article>`).join("");
 // cada card troca de foto em ritmo próprio, como uma vitrine viva
 document.querySelectorAll(".ac").forEach((card, i) => {
   const imgs = card.querySelectorAll(".bgs img");

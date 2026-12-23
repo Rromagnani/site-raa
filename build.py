@@ -30,7 +30,6 @@ AREAS = [
     ("civil", "Civil e Empresarial", "(STJ contrato OR responsabilidade civil OR recuperação judicial OR societário OR empresarial)"),
     ("imobiliario", "Imobiliário", "(imóvel OR imobiliário OR locação OR usucapião OR condomínio OR ITBI)"),
     ("familia", "Família e Sucessões", "(família OR divórcio OR inventário OR herança OR pensão alimentícia OR partilha OR guarda)"),
-    ("consumidor", "Consumidor", "(consumidor OR CDC OR indenizará OR plano de saúde OR Procon)"),
 ]
 
 CANAIS = [
@@ -45,12 +44,16 @@ PROPRIOS_FORA = {"S4fC9CoBWGU", "05ZfhDG-S1g"}
 
 # Classificação pelo TÍTULO (o Google casa termos no corpo e mistura as áreas).
 # A ordem importa: a primeira área que casar fica com a notícia.
+# "fora" = direito do consumidor, que o site não publica (decisão do Roberto, 23/12/2026). As regras ficam aqui para a
+# notícia ser descartada, em vez de cair em outra área. Vêm depois de tributário e trabalhista porque "consumidor" e
+# "plano de saúde" também aparecem em notícias dessas áreas (ex.: ICMS ao consumidor final, plano de saúde do empregado).
 REGRAS = [
     ("tributario", r"tribut|icms|\biss\b|\bpis\b|cofins|\bibs\b|\bcbs\b|\bipi\b|irpj|csll|itbi|itcmd|iptu|receita federal|\bfisco|fiscal|imposto|split payment|carf|\bctn\b|contribuinte|\btaxas?\b|pgfn|d[ií]vida ativa|simples nacional"),
     ("trabalhista", r"\btst\b|\btrt|trabalh|empregad|emprego|\bclt\b|demiss|dispensad|rescis|sindica|jornada|horas? extras?|fgts|periculosidade|insalubridade|aprendiz|ass[eé]dio moral|terceiriza"),
+    ("fora", r"consumidor|consumerista|rela[cç][aã]o de consumo|\bcdc\b|planos? de sa[uú]de|operadora de sa[uú]de|procon\b|companhias? a[eé]reas?|empresas? a[eé]reas?|\bvoos?\b|passageir|superendivid|plataforma de hospedagem|airbnb|ag[eê]ncias? de (viage|turismo)|e-commerce|propaganda enganosa|fraude banc|cobran[cç]a indevida|\bbancos?\b.*\bclientes?\b|\bclientes?\b.*\bbancos?\b"),
     ("familia", r"div[oó]rcio|uni[aã]o est[aá]vel|invent[aá]rio|heran[cç]a|herdeir|partilha|pens[aã]o aliment|guarda d|c[oô]njuge|casamento|testamento|sucess[aãó]|ado[cç][aã]o|paternidade|filiação|\bm[aã]e\b|\bpai\b|\bfilh[oa]s?\b"),
     ("imobiliario", r"im[oó]ve|imobili|loca[cç][aã]o|locat[aá]ri|aluguel|usucapi[aã]o|condom[ií]n|incorporador|registro de im|fundi[aá]ri|despejo|aliena[cç][aã]o fiduci|\bterreno"),
-    ("consumidor", r"consumidor|\bcdc\b|plano de sa[uú]de|procon|companhia a[eé]rea|\bvoo\b|negativa[cç]|cobran[cç]a indevida|indenizar[aá]|\bgolpe|\bpix\b|fraude banc|e-commerce|propaganda enganosa|\boferta"),
+    ("fora", r"negativa[cç]|indenizar[aá]|\bgolpe|\bpix\b|\boferta"),
     ("civil", r"\bstj\b|contrat|responsabilidade civil|recupera[cç][aã]o judicial|fal[eê]ncia|societ[aá]r|\bs[oó]cios?\b|empresa|execu[cç][aã]o|coisa julgada|credor|d[ií]vida|arbitra|danos? mora|indeniza|repetitivo|cpc\b|processo civil"),
 ]
 REGRAS = [(a, re.compile(r, re.I)) for a, r in REGRAS]
@@ -61,7 +64,8 @@ FORA = re.compile(r"pris[aã]o|\bpres[oa]\b|pena de|homic|crime|criminal|pol[ií
 def classificar(titulo):
     if len(titulo) < 30 or titulo.upper() == titulo or FORA.search(titulo):
         return None
-    return next((a for a, r in REGRAS if r.search(titulo)), None)
+    area = next((a for a, r in REGRAS if r.search(titulo)), None)
+    return None if area == "fora" else area
 
 
 def baixar(url):
