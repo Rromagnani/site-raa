@@ -2,8 +2,13 @@ name: Atualizar e publicar site
 
 on:
   schedule:
-    - cron: "0 9 * * *"    # todo dia às 06h (Brasília)
-    - cron: "0 17 * * 1-5" # e às 14h nos dias úteis
+    # O agendador do GitHub costuma começar de 4 a 7 horas depois do horário marcado. Por isso os horários
+    # são adiantados e repetidos: o site fica atualizado de manhã (todo dia) e à tarde (dias úteis).
+    - cron: "23 1 * * *"    # 22h23 (Brasília)
+    - cron: "23 4 * * *"    # 01h23
+    - cron: "23 7 * * *"    # 04h23
+    - cron: "23 13 * * 1-5" # 10h23, para sair à tarde
+    - cron: "23 16 * * 1-5" # 13h23, reforço da tarde
   push:
     branches: [main]
   workflow_dispatch:       # botão "Run workflow" para publicar na hora
