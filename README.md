@@ -15,6 +15,7 @@ versão anterior continua no ar — o site nunca fica vazio.
 | Conteúdo | Fonte |
 |---|---|
 | Notícias por área (até 9 por área) | Google Notícias, restrito a Migalhas, Conjur, JOTA, STF, STJ, TST e CNJ, classificadas pelo título |
+| Vídeos do escritório | Canal Romagnani Advogados no YouTube, a partir de 01/12/2026 (exceções em `PROPRIOS_FORA`, no `build.py`) |
 | Vídeos dos tribunais | Canais oficiais do STF e do STJ |
 
 ## Newsletter semanal

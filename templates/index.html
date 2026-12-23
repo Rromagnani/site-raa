@@ -326,6 +326,7 @@ header.recolhido .burger{display:grid;place-items:center}
   .nc.big{grid-column:auto;grid-row:auto;min-height:0;padding:28px}
   .hero-body{padding-top:130px;gap:36px}
   .vi{grid-template-columns:110px 1fr}
+  .ptitle{font-size:1rem;line-height:1.3;left:16px;right:16px;bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .ac a{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -412,12 +413,13 @@ footer .fnav a:hover{opacity:1;text-decoration:underline}
   <div class="wrap">
     <div class="rv">
       <div class="eyebrow">Vídeos</div>
-      <h2 class="sec">Direto dos tribunais</h2>
-      <p class="lead">Sessões, boletins e explicações mais recentes publicados pelo STF e pelo STJ.</p>
+      <h2 class="sec">Do escritório e dos tribunais</h2>
+      <p class="lead">Os vídeos que produzimos para empresas e famílias, e as sessões, boletins e explicações mais recentes do STF e do STJ.</p>
     </div>
     <div class="vgrid rv">
       <div class="player" id="player"></div>
       <div>
+        <div class="vfilter" id="vfilter" role="tablist"><button data-p="1" role="tab" aria-selected="true">Do escritório</button><button data-p="0" role="tab" aria-selected="false">Dos tribunais</button></div>
         <div class="vlist" id="vlist"></div>
       </div>
     </div>
@@ -619,12 +621,15 @@ function cue(v){
     `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.titulo)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   document.querySelectorAll(".vi").forEach(x => x.classList.toggle("on", x.dataset.id === v.id));
 }
+let vProprio = vids.some(v => v.proprio);
 function renderVids(cueFirst){
-  const l = [...vids].sort((a,b) => b.data.localeCompare(a.data));
-  $("#vlist").innerHTML = l.map(v => `<button class="vi" data-id="${v.id}"><img loading="lazy" src="${thumb(v.id)}" alt=""><span><b>${esc(v.titulo)}</b><small><span class="ch">${esc(v.canal)}</span> · ${Math.floor(v.duracao/60)}:${String(v.duracao%60).padStart(2,"0")} · ${new Date(v.data).toLocaleDateString("pt-BR",{month:"short",year:"numeric"})}</small></span></button>`).join("");
+  const l = vids.filter(v => v.proprio === vProprio).sort((a,b) => b.data.localeCompare(a.data));
+  $("#vlist").innerHTML = l.map(v => `<button class="vi" data-id="${v.id}"><img loading="lazy" src="${thumb(v.id)}" alt=""><span><b>${esc(v.titulo)}</b><small><span class="ch">${esc(v.canal)}</span> · ${v.duracao ? Math.floor(v.duracao/60) + ":" + String(v.duracao%60).padStart(2,"0") + " · " : ""}${new Date(v.data).toLocaleDateString("pt-BR",{month:"short",year:"numeric"})}</small></span></button>`).join("");
   $("#vlist").onclick = e => { const b = e.target.closest(".vi"); if (b) cue(vids.find(v => v.id === b.dataset.id)); };
   if (cueFirst && l[0]) cue(l[0]);
 }
+if (!vids.some(v => v.proprio) || vids.every(v => v.proprio)) $("#vfilter").remove();
+else $("#vfilter").onclick = e => { const b = e.target.closest("button"); if (!b) return; vProprio = b.dataset.p === "1"; $("#vfilter").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); renderVids(true); };
 if (vids.length) renderVids(true); else $("#videos").remove();
 
 /* áreas */

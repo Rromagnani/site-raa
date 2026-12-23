@@ -34,11 +34,14 @@ AREAS = [
 ]
 
 CANAIS = [
-    # Para voltar a exibir os vídeos do escritório, reative a linha abaixo.
-    # ("UCETskzV5b4--3Qu1l0R6wug", "Romagnani Advogados", 12),
+    ("UCETskzV5b4--3Qu1l0R6wug", "Romagnani Advogados", 6),
     ("UCsW4QSB1USsu9ouuFUWe4Iw", "STF", 6),
     ("UCfO_b7sApXI23VnsljvSAJg", "STJ", 6),
 ]
+
+# Vídeos do escritório: só os publicados a partir desta data, menos os substituídos por versão mais nova.
+PROPRIOS_DESDE = "2026-12-01"
+PROPRIOS_FORA = {"S4fC9CoBWGU", "05ZfhDG-S1g"}
 
 # Classificação pelo TÍTULO (o Google casa termos no corpo e mistura as áreas).
 # A ordem importa: a primeira área que casar fica com a notícia.
@@ -169,15 +172,24 @@ def videos():
         for en in raiz.findall("a:entry", ns):
             vid = en.findtext("yt:videoId", namespaces=ns)
             titulo = en.findtext("a:title", namespaces=ns) or ""
-            if FORA.search(titulo):
+            proprio = nome.startswith("Romagnani")
+            if proprio:
+                data = en.findtext("a:published", namespaces=ns) or ""
+                link = en.find("a:link", ns)
+                if data < PROPRIOS_DESDE or vid in PROPRIOS_FORA or "/shorts/" in (link.get("href") if link is not None else ""):
+                    continue
+                titulo = re.sub(r"\s{2,}", " · ", re.sub(r"\s*\bFINAL YouTube$", "", titulo.strip()))
+            elif FORA.search(titulo):
                 continue
             # Fora: chamadas curtas/Shorts, transmissões ao vivo e sessões de várias horas.
             seg = duracao(vid)
-            if seg is None or not 60 <= seg <= 90 * 60:
+            if seg is None and proprio:
+                seg = 0  # vídeo nosso entra mesmo sem a duração, que o YouTube nega aos servidores do GitHub
+            elif seg is None or not 60 <= seg <= 90 * 60:
                 continue
             saida.append({"id": vid, "titulo": titulo, "duracao": seg,
                           "data": en.findtext("a:published", namespaces=ns),
-                          "canal": nome, "proprio": nome.startswith("Romagnani")})
+                          "canal": nome, "proprio": proprio})
             n += 1
             if n == limite:
                 break

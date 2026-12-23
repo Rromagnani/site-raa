@@ -53,7 +53,7 @@ function rtcCalcular(e) {
   // Componentes da base (ElementoBaseCalculo da API): PIS/Cofins só em 2026; ICMS e ISS até 2032.
   const dedPis = e.ano === 2026 ? e.pisCofins : 0;
   const dedLoc = e.ano <= 2032 ? e.icmsIss : 0;
-  if (e.pisCofins && e.ano > 2026) avisos.push("PIS e Cofins deixam de existir em 2027 e não foram deduzidos.");
+  if (e.pisCofins && e.ano > 2026) avisos.push("PIS e Cofins deixam de existir com o início da CBS e não foram deduzidos.");
   if (e.icmsIss && e.ano > 2032) avisos.push("ICMS e ISS são extintos em 2033 e não foram deduzidos.");
   const bruto = e.valor + e.outros - e.desc - dedPis - dedLoc;
 

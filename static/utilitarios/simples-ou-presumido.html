@@ -110,10 +110,10 @@ input[type=range]{padding:0;border:0;accent-color:var(--brass)}
       <details>
         <summary>Premissas avançadas</summary>
         <div class="row">
-          <div><label for="cbs">CBS de referência (%)</label><input id="cbs" inputmode="decimal" value="11,3"></div>
-          <div><label for="ibs">IBS de referência (%)</label><input id="ibs" inputmode="decimal" value="16,6"></div>
+          <div><label for="cbs">CBS de referência (%)</label><input id="cbs" inputmode="decimal" value="10,5"></div>
+          <div><label for="ibs">IBS de referência (%)</label><input id="ibs" inputmode="decimal" value="17,4"></div>
         </div>
-        <p class="hint">CBS: cálculo do TCU para 2027 (11,3%), pendente de resolução do Senado. IBS: estimativa do total de 27,9% da Secretaria Extraordinária da Reforma Tributária, menos a CBS.</p>
+        <p class="hint">CBS: 10,5% em 2027, fixada pela Resolução do Senado nº 61/2026; para os anos seguintes, o mesmo percentual é usado como estimativa. IBS: estimativa do total de 27,9% da Secretaria Extraordinária da Reforma Tributária, menos a CBS.</p>
         <div class="row">
           <div><label for="rat">RAT × FAP (%)</label><input id="rat" inputmode="decimal" value="2"></div>
           <div><label for="ter">Terceiros / Sistema S (%)</label><input id="ter" inputmode="decimal" value="5,8"></div>
@@ -155,11 +155,12 @@ input[type=range]{padding:0;border:0;accent-color:var(--brass)}
     <ul class="premissas">
       <li>Tabelas do Simples (LC 123, Anexos I a V) mantidas. A parte do DAS que vira IBS e CBS é a antiga parte de PIS e Cofins, mais a fração de ICMS ou ISS substituída pelo IBS a partir de 2029 (10%, 20%, 30%, 40% e 100% em 2033). No híbrido, essa parte sai do DAS.</li>
       <li>CBS de 2027 e 2028 = referência − 0,1 ponto. IBS de 0,1% em 2027 e 2028, e 10%, 20%, 30%, 40% e 100% da referência de 2029 a 2033. ICMS e ISS a 90%, 80%, 70% e 60% de 2029 a 2032, e extintos em 2033 (EC 132/2023 e LC 214/2025).</li>
+      <li>A cobrança da CBS e das novas alíquotas do IBS começa em 1º de março de 2027. Em janeiro e fevereiro, continuam o PIS, a Cofins e os demais tributos, pelas regras de 2026 (STF, ADIs 8.053 e 8.071, acordo homologado em 21/12/2026, sujeito a referendo do Plenário). Para facilitar a comparação, o simulador calcula 2027 como um ano inteiro no novo sistema.</li>
       <li>2026 segue as regras atuais: PIS e Cofins cumulativos de 3,65% no Presumido, sem créditos, e sem a opção pelo híbrido. A CBS de 0,9% e o IBS de 0,1% de teste são compensáveis e não entram na conta.</li>
       <li>Lucro Presumido: IRPJ de 15% e adicional de 10% sobre a base acima de R$ 240 mil por ano. CSLL de 9%. Presunção de 8% e 12% para comércio e indústria, e de 32% para serviços. Encargos de 20% + RAT + terceiros sobre salários, e 20% sobre o pró-labore.</li>
       <li>Fator R = (salários + 8% de FGTS + pró-labore) ÷ faturamento. No Anexo IV, a contribuição previdenciária patronal (20% + RAT) é paga fora do DAS.</li>
       <li>Acima de R$ 3,6 milhões, o ICMS ou o ISS é pago fora do DAS. Acima de R$ 4,8 milhões, a empresa não pode ficar no Simples.</li>
-      <li>Não considera: IPI, ICMS-ST, monofásicos, exportação, regimes específicos (combustíveis, financeiro, imóveis), créditos presumidos, distribuição de lucros (Lei 15.270/2025) nem as alíquotas finais que ainda serão fixadas pelo Senado e pelo Comitê Gestor.</li>
+      <li>Não considera: IPI, ICMS-ST, monofásicos, exportação, regimes específicos (combustíveis, financeiro, imóveis), créditos presumidos, distribuição de lucros (Lei 15.270/2025) nem as alíquotas finais, que serão fixadas ano a ano até 2033.</li>
     </ul>
   </section>
 
@@ -168,7 +169,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--brass)}
     <a class="wa" href="https://wa.me/5511996491980" target="_blank" rel="noopener">WhatsApp</a>
     <a href="../agendar/">Agendar consulta</a>
   </div>
-  <p class="fine">© <span data-ano></span> Romagnani Advogados Associados. Simulação de caráter informativo, com base na LC 214/2025, na LC 123/2006 e na LC 224/2025. As alíquotas de IBS e CBS ainda dependem de resolução do Senado e do Comitê Gestor. Não substitui a análise de um profissional.</p>
+  <p class="fine">© <span data-ano></span> Romagnani Advogados Associados. Simulação de caráter informativo, com base na LC 214/2025, na LC 123/2006 e na LC 224/2025. A CBS de 2027 foi fixada pela Resolução do Senado nº 61/2026; as demais alíquotas são estimativas. Não substitui a análise de um profissional.</p>
 </main>
 <script src="comum.js"></script>
 <script src="relatorio.js?v=20261119b"></script>
@@ -484,7 +485,7 @@ function gerarRelatorio() {
       <ul>${premissas[0] ? premissas[0].innerHTML : ""}</ul>
       <h2>5. Premissas e limitações</h2>
       <ul>${premissas[1] ? premissas[1].innerHTML : ""}</ul>`,
-    ressalva: "Simulação de caráter informativo, elaborada com base na LC 214/2025, na LC 123/2006 e na LC 224/2025, com alíquotas de IBS e CBS ainda pendentes de fixação pelo Senado Federal e pelo Comitê Gestor. Não substitui a análise individualizada da operação, dos contratos e da apuração da empresa. A opção pelo recolhimento do IBS e da CBS fora do DAS é feita por semestre.",
+    ressalva: "Simulação de caráter informativo, elaborada com base na LC 214/2025, na LC 123/2006 e na LC 224/2025, com a CBS de 2027 fixada pela Resolução do Senado nº 61/2026 e as demais alíquotas estimadas. A cobrança começa em 1º de março de 2027; o cálculo de 2027 considera o ano inteiro no novo sistema. Não substitui a análise individualizada da operação, dos contratos e da apuração da empresa. A opção pelo recolhimento do IBS e da CBS fora do DAS é feita por semestre.",
     arquivo: "Simulacao regime tributario" + (emp ? " - " + emp : "") + " - " + anoSel,
   });
 }
