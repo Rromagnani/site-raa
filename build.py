@@ -390,6 +390,8 @@ def main():
         "areas": [{"slug": s, "nome": n} for s, n, _ in AREAS],
         "noticias": news,
         "videos": vids,
+        # Regras dos vídeos do escritório, usadas também pela página ao incluir na hora os recém-publicados.
+        "videosProprios": {"canal": CANAIS[0][1], "desde": PROPRIOS_DESDE, "fora": sorted(PROPRIOS_FORA)},
         "newsletters": [{k: v for k, v in n.items() if k not in ("corpo", "md")} | {"data": data_br(n["slug"])} for n in nls],
     }
     js = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")

@@ -635,6 +635,17 @@ function renderVids(cueFirst){
 if (!vids.some(v => v.proprio) || vids.every(v => v.proprio)) $("#vfilter").remove();
 else $("#vfilter").onclick = e => { const b = e.target.closest("button"); if (!b) return; vProprio = b.dataset.p === "1"; $("#vfilter").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); renderVids(true); };
 if (vids.length) renderVids(true); else $("#videos").remove();
+/* Vídeo recém-publicado no YouTube: o site só é regerado algumas vezes por dia, então a página pergunta ao sistema do
+   escritório se há vídeo novo no canal. Se a consulta falhar, fica a lista gerada pelo build.py. */
+if (vids.length) fetch(`${/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:3000" : "https://sistema.raa.com.br"}/api/site/videos`)
+  .then(r => r.json()).then(({videos}) => {
+    const p = D.videosProprios;
+    const novos = videos.filter(v => !v.short && v.data >= p.desde && !p.fora.includes(v.id) && !vids.some(x => x.id === v.id));
+    if (!novos.length) return;
+    vids.push(...novos.map(v => ({id: v.id, data: v.data, duracao: 0, canal: p.canal, proprio: true,
+      titulo: v.titulo.replace(/\s*\bFINAL YouTube$/, "").replace(/\s{2,}/g, " · ")})));
+    renderVids(vProprio && !$("#player iframe"));  // não interrompe quem já está assistindo
+  }).catch(() => {});
 
 /* áreas */
 const AREAS = [
