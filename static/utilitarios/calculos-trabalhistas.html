@@ -78,8 +78,9 @@ legend{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;co
           <div id="boxAvi"><label for="avi">Aviso prévio</label>
             <select id="avi"><option value="ind">Indenizado</option><option value="trab">Trabalhado</option></select></div>
           <div><label for="div">Jornada mensal <small>(divisor)</small></label>
-            <select id="div"><option value="220">220 h (44 h por semana)</option><option value="200">200 h (40 h)</option><option value="180">180 h (36 h)</option><option value="150">150 h (30 h)</option></select></div>
+            <select id="div"><option value="geral" selected>Regra geral</option><option value="220">220 h (44 h por semana)</option><option value="210">210 h (42 h)</option><option value="200">200 h (40 h)</option><option value="180">180 h (36 h)</option><option value="150">150 h (30 h)</option></select></div>
         </div>
+        <p class="hint">Regra geral: 220 h até 15/12/2026, 210 h (42 h por semana) até 15/12/2027 e 200 h (40 h) depois. Escolha um número fixo se o contrato ou a norma coletiva previa outra jornada.</p>
         <label for="sal">Último salário</label>
         <input id="sal" inputmode="decimal" data-moeda value="4.500,00">
         <label for="hist">Salários anteriores <small>(opcional)</small></label>
@@ -202,13 +203,15 @@ legend{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;co
       <li><b>Reflexos.</b> Horas extras, adicional noturno e intervalo (antes da Reforma Trabalhista) refletem no descanso semanal remunerado, calculado mês a mês com domingos e feriados nacionais. As verbas salariais refletem em 13º salário, férias com 1/3, aviso prévio indenizado (média dos últimos 12 meses) e FGTS com a multa rescisória.</li>
       <li><b>Intervalo.</b> Até 10/11/2017, a hora inteira com 50% e reflexos (Súmula 437 do TST). A partir de 11/11/2017, só o tempo suprimido com 50%, de natureza indenizatória (CLT, art. 71, § 4º).</li>
       <li><b>Base das horas extras.</b> Salário mais adicionais de insalubridade e periculosidade e diferenças salariais (Súmula 264 e OJ 47 da SDI-1 do TST). Insalubridade sobre o salário mínimo de cada época.</li>
+      <li><b>Valor da hora.</b> Salário dividido pela jornada mensal. Na regra geral, 220 até 15/12/2026, 210 de 16/12/2026 a 15/12/2027 (42 horas por semana) e 200 a partir de 16/12/2027 (40 horas), conforme a Emenda Constitucional 141/2026 e o art. 5º do Decreto 13.173/2026. O mês em que a jornada muda é dividido pelos dias de cada período. Prevalece o divisor menor previsto em contrato ou norma coletiva.</li>
+      <li><b>Descanso semanal desde 16/12/2026.</b> O segundo dia de descanso não aumenta o reflexo neste cálculo, na linha do art. 11 da Portaria MTE 2.041/2026, que fixa o reflexo em um sexto. Já há sentença que aplica dois quintos, o que elevaria o valor.</li>
       <li><b>Correção e juros</b> (ADC 58 do STF e SDI-1 do TST, E-ED-RR-713-03.2010.5.04.0029). Antes da ação, IPCA-E desde o mês seguinte ao da competência. Do ajuizamento até 29/08/2024, Selic. A partir de 30/08/2024, IPCA mais juros pela taxa legal (Selic menos IPCA, nunca negativa), conforme a Lei 14.905/2024. Dano moral: Selic e taxa legal desde o ajuizamento.</li>
       <li><b>INSS e IR.</b> Cota do empregado pela tabela progressiva de 2026 aplicada a cada mês. Cota patronal de 20% mais RAT; contribuições de terceiros não são executadas na Justiça do Trabalho. IR pelo regime de rendimentos recebidos acumuladamente (RRA), sem incidência sobre juros de mora (OJ 400 da SDI-1), férias indenizadas, aviso prévio indenizado, FGTS e dano moral.</li>
       <li><b>Custas e honorários.</b> Custas de 2% da condenação, limitadas a quatro vezes o teto do INSS (CLT, art. 789). Honorários de sucumbência de 5% a 15% sobre o valor da condenação (CLT, art. 791-A). Depósito recursal do recurso ordinário: R$ 14.411,57 desde 01/08/2026 (Ato SEGJUD.GP 381/2026).</li>
     </ul>
   </section>
   <div class="note warn">
-    <strong>Estimativa.</strong> O simulador usa médias mensais e as tabelas atuais de INSS e IR. Não considera controles de ponto, convenção coletiva, compensações, adicionais diferentes de horas extras, salário-utilidade, PLR, estabilidades nem descontos já pagos. Na liquidação, o cálculo é feito mês a mês no PJe-Calc, com os índices e as tabelas de cada competência.
+    <strong>Estimativa.</strong> O simulador usa médias mensais e as tabelas atuais de INSS e IR. Não considera controles de ponto, convenção coletiva, compensações, adicionais diferentes de horas extras, regras próprias da escala 12x36, salário-utilidade, PLR, estabilidades nem descontos já pagos. Na liquidação, o cálculo é feito mês a mês no PJe-Calc, com os índices e as tabelas de cada competência.
   </div>
   <div class="cta">
     <p><strong>Recebeu uma reclamação trabalhista?</strong><br>Converse com a nossa equipe sobre a defesa e o provisionamento.</p>
@@ -294,6 +297,26 @@ function fator(venc, ajz, hoje) {
   return (_fat[ch] = { total, corr });
 }
 
+// ---------- jornada mensal (divisor do salário-hora) ----------
+// Regra geral: EC 141/2026, art. 6º, e Decreto 13.173/2026, art. 5º.
+const JORNADA = [["2026-12-16", 220], ["2027-12-16", 210], [null, 200]].map(([ate, h]) => [ate ? D(ate) : null, h]);
+// Períodos entre d0 e d1 (inclusive): { h, de, ate, dias }. Jornada fixa = um período só.
+function jornadas(div, d0, d1) {
+  const dias = (a, b) => Math.round((b - a) / 864e5) + 1;
+  if (div !== "geral") return [{ h: +div, de: d0, ate: d1, dias: dias(d0, d1) }];
+  const L = []; let de = d0;
+  for (const [lim, h] of JORNADA) {
+    if (de > d1) break;
+    if (lim && de >= lim) continue;
+    const ate = lim && lim <= d1 ? addD(lim, -1) : d1;
+    L.push({ h, de, ate, dias: dias(de, ate) });
+    de = addD(ate, 1);
+  }
+  return L;
+}
+// Fração do salário que corresponde a uma hora, ponderada pelos dias de cada período.
+const horaDe = (div, d0, d1) => { const L = jornadas(div, d0, d1), n = L.reduce((a, j) => a + j.dias, 0); return L.reduce((a, j) => a + j.dias / n / j.h, 0); };
+
 // ---------- cálculo ----------
 let ult;
 function lerHist(sal, dem) {
@@ -317,7 +340,7 @@ function calcular() {
   const temAviso = ["sjc", "ind", "acordo"].includes(mot);
   $("boxAvi").style.visibility = temAviso ? "" : "hidden";
   const aviInd = temAviso && (mot === "ind" || $("avi").value === "ind");
-  const sal = num("sal"), divisor = +$("div").value;
+  const sal = num("sal"), divisor = $("div").value;
   const salDe = lerHist(sal, dem);
   const multa = { sjc: .4, ind: .4, acordo: .2 }[mot] || 0;
   const alertas = [];
@@ -336,6 +359,9 @@ function calcular() {
   const ini = adm > limite ? adm : limite;
   if (limite > adm && !bienal) alertas.push(`Prescrição quinquenal: entram as parcelas a partir de ${br(limite)}.`);
 
+  if (!bienal && divisor === "220" && dem >= JORNADA[0][0]) alertas.push("Desde 16/12/2026 a jornada máxima é de 42 horas por semana, com divisor 210 (EC 141/2026 e Decreto 13.173/2026). O divisor 220 foi mantido em todo o período porque está fixo; para mudar conforme a data, escolha a regra geral.");
+  if (!bienal && divisor === "210" && dem >= JORNADA[1][0]) alertas.push("Desde 16/12/2027 a jornada máxima é de 40 horas por semana, com divisor 200 (EC 141/2026 e Decreto 13.173/2026). O divisor 210 foi mantido em todo o período porque está fixo; para mudar conforme a data, escolha a regra geral.");
+
   // Itens: { ped, nome, venc, v, sal (INSS/IR), irT (tributável no IR), sub }
   const itens = [];
   const add = (ped, nome, venc, v, salarial = false, irT = salarial) => { if (v > 0.004) itens.push({ ped, nome, venc, v, salarial, irT }); };
@@ -348,7 +374,7 @@ function calcular() {
       const a = ymd(y, m - 1, 1), b = ymd(y, m - 1, n);
       const d0 = ini > a ? ini : a, d1 = dem < b ? dem : b;
       const dias = Math.round((d1 - d0) / 864e5) + 1;
-      if (dias > 0) meses.push({ k, y, m: m - 1, f: Math.min(1, dias / 30), s: salDe(k) });
+      if (dias > 0) meses.push({ k, y, m: m - 1, f: Math.min(1, dias / 30), s: salDe(k), hora: horaDe(divisor, d0, d1) });
     }
   }
   const P = {
@@ -364,7 +390,7 @@ function calcular() {
     const ins = P.ins ? salMin(M.k) * +$("insG").value * f : 0;
     const per = P.per ? M.s * .3 * f : 0;
     const dif = P.dif ? num("difV") * f : 0;
-    const vh = (M.s + (P.ins ? salMin(M.k) * +$("insG").value : 0) + (P.per ? M.s * .3 : 0) + (P.dif ? num("difV") : 0)) / divisor;
+    const vh = (M.s + (P.ins ? salMin(M.k) * +$("insG").value : 0) + (P.per ? M.s * .3 : 0) + (P.dif ? num("difV") : 0)) * M.hora;
     const dsr = fatorDsr(M.y, M.m);
     const v = { he: 0, int: 0, not: 0, ins, per, dif };
     let intInd = 0;
@@ -479,7 +505,7 @@ function calcular() {
   const liquido = total - inssEmp - ir;
 
   ult = { itens, hist, total, inssEmp, ir, patronal, patronalAliq, custas, hon, pericia, honEmp, deposito, custo, liquido, baseSal, baseIr, nMeses,
-    adm, dem, ajzD, fimProj, mot, aviInd, avisoDias, avisoPago, sal, divisor, res, multa, alertas, P, NOME, limite, bienal, hoje };
+    adm, dem, ajzD, fimProj, mot, aviInd, avisoDias, avisoPago, sal, jorn: jornadas(divisor, ini < dem ? ini : dem, dem), res, multa, alertas, P, NOME, limite, bienal, hoje };
   render();
 }
 
@@ -589,7 +615,7 @@ function gerarRelatorio() {
   const ped = G.filter(g => g.p !== "res").map(g => g.nome);
   const dados = [["Admissão", br(u.adm)], ["Último dia trabalhado", br(u.dem)], ["Ajuizamento", br(u.ajzD)], ["Desligamento", MOT],
     ["Aviso prévio", u.avisoDias ? `${u.avisoDias} dias, ${u.aviInd ? "indenizado" : "trabalhado"}` : "não se aplica"], ["Último salário", moeda(u.sal)],
-    ["Jornada (divisor)", `${u.divisor} horas`], ["Verbas rescisórias", u.res === "nao" ? "não pagas (pedidas)" : "pagas"],
+    ["Jornada (divisor)", u.jorn.length > 1 ? u.jorn.map((j, i) => `${j.h}\u00a0horas\u00a0${i < u.jorn.length - 1 ? "até\u00a0" + br(j.ate) : "desde\u00a0" + br(j.de)}`).join("; ") : `${u.jorn[0].h} horas`], ["Verbas rescisórias", u.res === "nao" ? "não pagas (pedidas)" : "pagas"],
     ["Período imprescrito", u.bienal ? "prescrição total" : `${br(u.limite > u.adm ? u.limite : u.adm)} a ${br(u.dem)}`], ["Atualização até", mesBr(u.hoje)]];
   const premissas = [...document.querySelectorAll("#premissas li")].map(l => `<li>${l.innerHTML}</li>`).join("");
   const tab = `<table class="r-tab longa"><thead><tr><th>Pedido</th><th>Histórico</th><th>Correção e juros</th><th>Atualizado</th></tr></thead><tbody>` +
