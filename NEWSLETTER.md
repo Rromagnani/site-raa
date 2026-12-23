@@ -4,23 +4,20 @@ Uma edição por semana, publicada aos domingos às 20h (horário de Brasília).
 
 ## 1. Escolher o tema
 
-- **Público-alvo: sempre a empresa** (decisão do Roberto, 10/12/2026). A newsletter fala com
-  sócios, administradores e gestores — nunca com a pessoa física. O tema é sempre de
-  **direito empresarial em sentido amplo**: societário (sócios, contrato social, holding,
-  recuperação e falência), trabalhista pelo lado do empregador, tributário da empresa,
-  contratos empresariais, cobrança e recuperação de crédito, LGPD,
-  compliance, licitações, responsabilidade de sócios e administradores.
-- **Direito do consumidor nunca entra**, nem pelo lado da empresa fornecedora (decisão do
-  Roberto, 23/12/2026).
-- **Fora de pauta:** família, sucessões e heranças de pessoa física, regime de bens,
-  INSS e IR de pessoa física — salvo quando o ângulo for o da empresa (ex.:
-  sucessão na empresa familiar, planejamento patrimonial dos sócios).
+- **Tema: qualquer assunto ligado ao direito, menos consumidor** (decisão do Roberto,
+  23/12/2026; substitui as regras anteriores de tema). **A preferência é tributário e
+  trabalhista**, os dois principais nichos do escritório: só escolher outra área
+  (empresarial, civil, imobiliário, família e sucessões, LGPD etc.) quando a semana não
+  trouxer bom tema nessas duas ou quando o outro assunto for claramente mais importante.
+- **Direito do consumidor nunca entra**, nem pelo lado da empresa fornecedora.
+- **Público principal: a empresa** (sócios, administradores e gestores). Quando o tema for
+  de família, sucessões ou outro que interesse à pessoa física, falar com ela.
 - Partir das notícias da semana (`public/dados.json`, gerado pelo `build.py`) e das
   decisões do STF, STJ, TST e CARF, além de leis, reformas e normas da Receita e do
   Ministério do Trabalho dos últimos 7 dias.
 - Preferir o assunto que **mais afeta o caixa, o risco ou a rotina das empresas**,
-  variando as áreas de uma edição para outra. Mesmo quando o tema também interessa ao
-  trabalhador, o texto é escrito do ponto de vista da empresa.
+  alternando tributário e trabalhista quando houver boas opções nos dois. Tema trabalhista
+  é escrito do ponto de vista da empresa, mesmo quando também interessa ao trabalhador.
 - Evitar: matéria criminal, política partidária, casos envolvendo pessoas famosas, e
   temas já tratados nas últimas 8 edições.
 - Priorizar decisões **já tomadas** (julgamento concluído, tese fixada, lei publicada),
