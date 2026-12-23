@@ -190,8 +190,10 @@ header .wrap.nav{max-width:1360px}
 .vfilter button[aria-selected=true]{background:var(--brass-2);color:var(--ink);border-color:var(--brass-2)}
 
 /* ——— areas ——— */
-.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:40px}
+.agrid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:40px}
 .ac{background:var(--paper);padding:36px 30px;position:relative;transition:background .35s,color .35s;min-height:280px;display:flex;flex-direction:column}
+.ac{grid-column:span 2}
+.ac:nth-child(-n+2){grid-column:span 3}
 .ac .n{font-family:var(--serif);font-size:.95rem;color:var(--brass-ink)}
 .ac h3{font-size:1.65rem;margin:18px 0 12px}
 .ac p{color:var(--muted);font-size:.93rem;transition:color .35s}
@@ -300,6 +302,8 @@ footer p.fine{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255
   .hero-body,.vgrid,.about,.contact{grid-template-columns:1fr}
   .grid-news{grid-template-columns:repeat(2,1fr)}
   .agrid{grid-template-columns:repeat(2,1fr)}
+  .ac,.ac:nth-child(-n+2){grid-column:auto}
+  .ac:first-child{grid-column:1/-1}
   .timeline{grid-template-columns:1fr}
   .vlist{max-height:none}
 }
@@ -536,7 +540,7 @@ function ago(iso){
   const u = [["day",86400],["hour",3600],["minute",60]];
   for (const [k,v] of u) if (Math.abs(s) >= v || k==="minute") return rtf.format(Math.round(s/v), k);
 }
-const FOTOS = {hero:5, tributario:5, trabalhista:5, civil:5, imobiliario:5, familia:5, consumidor:5, escritorio:4};
+const FOTOS = {hero:5, tributario:5, trabalhista:5, civil:5, imobiliario:5, familia:5, escritorio:4};
 const DIA = Math.floor(Date.now() / 864e5);  // muda as fotos a cada dia
 const foto = (a, i) => `img/fotos/${a}-${((DIA + i) % FOTOS[a]) + 1}.webp`;
 const news = [...D.noticias].sort((a,b) => b.data.localeCompare(a.data));
@@ -639,11 +643,10 @@ const AREAS = [
   ["civil","Civil e Empresarial","Contratos civis e comerciais, responsabilidade civil, estruturação de negócios, reorganizações societárias e conflitos empresariais."],
   ["imobiliario","Direito Imobiliário","Contratos, due diligence para aquisição, regularização registral, garantias e disputas sobre posse, propriedade e locação."],
   ["familia","Família e Sucessões","Divórcios, união estável, partilha, testamentos, inventários e planejamento sucessório, com orientação técnica e humana."],
-  ["consumidor","Direito do Consumidor","Defesa de empresas e consumidores em práticas comerciais, publicidade, contratos e cláusulas abusivas."],
 ];
 $("#agrid").innerHTML = AREAS.map(([s,t,d,x],i) => `<article class="ac" tabindex="0"><div class="bgs">${
   Array.from({length:FOTOS[s]}, (_,j) => `<img src="img/fotos/${s}-${j+1}.webp" alt="" loading="lazy"${j === DIA % FOTOS[s] ? ' class="on"' : ""}>`).join("")
-}</div><span class="n">0${i+1}</span><h3>${t}</h3><p>${d}</p>${x ? `<a href="${x[0]}">${x[1]}</a>` : ""}${areaNome[s] ? `<a href="#noticias" data-a="${s}">Notícias desta área →</a>` : ""}</article>`).join("");
+}</div><span class="n">0${i+1}</span><h3>${t}</h3><p>${d}</p>${x ? `<a href="${x[0]}">${x[1]}</a>` : ""}<a href="#noticias" data-a="${s}">Notícias desta área →</a></article>`).join("");
 // cada card troca de foto em ritmo próprio, como uma vitrine viva
 document.querySelectorAll(".ac").forEach((card, i) => {
   const imgs = card.querySelectorAll(".bgs img");

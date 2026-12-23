@@ -8,17 +8,19 @@ Uma edição por semana, publicada aos domingos às 20h (horário de Brasília).
   sócios, administradores e gestores — nunca com a pessoa física. O tema é sempre de
   **direito empresarial em sentido amplo**: societário (sócios, contrato social, holding,
   recuperação e falência), trabalhista pelo lado do empregador, tributário da empresa,
-  contratos empresariais, cobrança e recuperação de crédito, consumidor pelo lado do
-  fornecedor, LGPD, compliance, licitações, responsabilidade de sócios e administradores.
+  contratos empresariais, cobrança e recuperação de crédito, LGPD,
+  compliance, licitações, responsabilidade de sócios e administradores.
+- **Direito do consumidor nunca entra**, nem pelo lado da empresa fornecedora (decisão do
+  Roberto, 23/12/2026).
 - **Fora de pauta:** família, sucessões e heranças de pessoa física, regime de bens,
-  consumidor pessoa física, INSS e IR de pessoa física — salvo quando o ângulo for o da
-  empresa (ex.: sucessão na empresa familiar, planejamento patrimonial dos sócios).
+  INSS e IR de pessoa física — salvo quando o ângulo for o da empresa (ex.:
+  sucessão na empresa familiar, planejamento patrimonial dos sócios).
 - Partir das notícias da semana (`public/dados.json`, gerado pelo `build.py`) e das
   decisões do STF, STJ, TST e CARF, além de leis, reformas e normas da Receita e do
   Ministério do Trabalho dos últimos 7 dias.
 - Preferir o assunto que **mais afeta o caixa, o risco ou a rotina das empresas**,
   variando as áreas de uma edição para outra. Mesmo quando o tema também interessa ao
-  trabalhador ou ao consumidor, o texto é escrito do ponto de vista da empresa.
+  trabalhador, o texto é escrito do ponto de vista da empresa.
 - Evitar: matéria criminal, política partidária, casos envolvendo pessoas famosas, e
   temas já tratados nas últimas 8 edições.
 - Priorizar decisões **já tomadas** (julgamento concluído, tese fixada, lei publicada),
